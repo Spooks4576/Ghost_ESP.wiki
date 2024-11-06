@@ -35,5 +35,3 @@ For the latest updates and support:
 ## Legal Disclaimer
 
 GhostESP is intended for educational purposes and ethical security research only. Unauthorized use for malicious purposes is illegal and punishable under applicable laws. Always obtain proper authorization before conducting wireless security tests.
-
-[Back to Top](#ghostesp-firmware-wiki)
