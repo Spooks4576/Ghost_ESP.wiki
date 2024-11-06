@@ -9,7 +9,7 @@ Welcome to the official wiki for GhostESP Firmware, a powerful firmware solution
 - [Features Overview](https://github.com/Spooks4576/Ghost_ESP/wiki/Features)
 - [Commands](https://github.com/Spooks4576/Ghost_ESP/wiki/Commands)
 - [Troubleshooting](https://github.com/Spooks4576/Ghost_ESP/wiki/Troubleshooting)
-- [Board-Specific Guide](https://github.com/Spooks4576/Ghost_ESP/wiki/Board-Specific-Guide)
+- [Board-Specific Guide](https://github.com/Spooks4576/Ghost_ESP/wiki/Board%E2%80%90Specific%E2%80%90Guide)
 
 ## Quick Start
 
