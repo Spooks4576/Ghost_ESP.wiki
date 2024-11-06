@@ -4,18 +4,18 @@ Welcome to the official wiki for GhostESP Firmware, a powerful firmware solution
 
 ## Quick Navigation
 
-- [About GhostESP](About.md)
-- [Installation Guide](Installation.md)
-- [Features Overview](Features.md)
-- [Commands](Commands.md)
-- [Troubleshooting](Troubleshooting.md)
-- [Board-Specific Guide](Board-Specific-Guide.md)
+- [About GhostESP](https://github.com/Spooks4576/Ghost_ESP/wiki/About#)
+- [Installation Guide](https://github.com/Spooks4576/Ghost_ESP/wiki/Installation)
+- [Features Overview](https://github.com/Spooks4576/Ghost_ESP/wiki/Features)
+- [Commands](https://github.com/Spooks4576/Ghost_ESP/wiki/Commands)
+- [Troubleshooting](https://github.com/Spooks4576/Ghost_ESP/wiki/Troubleshooting)
+- [Board-Specific Guide](https://github.com/Spooks4576/Ghost_ESP/wiki/Board-Specific-Guide)
 
 ## Quick Start
 
-1. [Check if your device is supported](About.md#supported-hardware)
+1. [Check if your device is supported](https://github.com/Spooks4576/Ghost_ESP/wiki/About#supported-hardware)
 2. Visit [flasher.spookytools.com](https://flasher.spookytools.com/)
-3. [Learn the basic controls](Usage.md#touch-screen-usage)
+3. [Learn the basic controls](https://github.com/Spooks4576/Ghost_ESP/wiki/Usage#touch-screen-usage)
 
 ## Important Notice
 
