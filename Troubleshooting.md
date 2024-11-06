@@ -141,5 +141,3 @@ A guide to common issues and their solutions for GhostESP firmware.
 - Check apps_data/ghostesp for logs
 - Review serial terminal output
 - Command help: `setsetting help`
-
-[Back to Home](Home.md)
