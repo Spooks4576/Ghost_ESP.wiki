@@ -8,6 +8,7 @@ Before starting, ensure you have:
 - A compatible ESP32 board (see [Supported Hardware](About.md#supported-hardware))
 - A modern web browser (Google Chrome recommended, as Firefox doesn’t support WebSerial)
 - Appropriate USB cable (Micro USB or USB-C, ensure it's a data cable, not a charge-only cable)
+- **File Extraction Tool**: Install [7-Zip](https://www.7-zip.org/download.html) or a similar program for extracting firmware files.
 - Internet connection for downloading firmware
 - If using a Flipper Zero, ensure it has the latest firmware for compatibility
 
@@ -17,6 +18,7 @@ Before starting, ensure you have:
 
 Choose your preferred method:
 - [Web Flasher Method](#web-flasher-method) (Recommended)
+- [USB Connection Method](#usb-connection-method)
 - [Flipper Zero Method](#flipper-zero-method)
 
 ### Web Flasher Method
@@ -28,40 +30,87 @@ Choose your preferred method:
    - Ensure your ESP32 is disconnected from other software or tools to avoid port conflicts.
 
 2. **Enter Bootloader Mode**
-   - **Most boards**: Hold the **boot** button while connecting the USB cable to your computer.
-   - **Boards without a USB-UART**: Follow the special instructions in the tutorial video for alternative flashing setups.
-   - Once in bootloader mode, connect to your PC.
+
+   - **Method 1: Boot Button and USB Connection** (most boards):
+     - **Step 1**: Hold down the **BOOT** button on your ESP32 board.
+     - **Step 2**: While holding the **BOOT** button, plug in the USB cable to connect the ESP32 to your computer.
+     - **Step 3**: Keep holding the **BOOT** button for a few seconds, then release it. Your board should now be in bootloader mode.
+
+   - **Method 2: Boot and Reset Button Sequence**:
+     - **Step 1**: Press and hold the **BOOT** button on your ESP32.
+     - **Step 2**: While holding the **BOOT** button, press and release the **RESET** button.
+     - **Step 3**: Continue holding the **BOOT** button for an additional second or two, then release it. This sequence will also put the ESP32 into bootloader mode.
+
 
 3. **Flash Process**
-   - Select your board type from the dropdown menu on the flasher site. If you're unsure of your specific model, the **generic ESP32 version** will work for most boards.
+   - Select your board type from the dropdown menu on the flasher site. If you're unsure of your specific ESP model, check the engraving on the chip.
    - Follow the on-screen instructions to initiate flashing.
-   - Wait until the process is complete, and verify that the firmware boots correctly.
+   - Wait until the process is complete.
+
+4. **Verify the Flash**
+   - After flashing, disconnect and reconnect your board to ensure the firmware update was successful.
+   - Verify that the firmware boots correctly by accessing the control options described in the [Post-Installation](#post-installation) section.
 
 > **Tips**: After flashing, you may need to restart the device to initialize the new firmware. To ensure a clean start, disconnect and reconnect your ESP32.
 
-### Flipper Zero Method
+### USB Connection Method
+
+This method is suitable for boards equipped with either a Micro USB or USB-C port and involves using the ESP flashing tool.
+
+1. **Download and Extract the Firmware**
+   - Visit the [GhostESP Releases](https://github.com/Spooks4576/Ghost_ESP/releases) page to download the latest firmware version for your board.
+   - Extract the downloaded `.tar.gz` or `.zip` file using [7-Zip](https://www.7-zip.org/download.html) or another extraction tool.
+
+2. **Connect Your Board**
+   - Identify the boot button on your board. For Flipper Dev Boards, it's the button closest to the USB port. On other boards, this button should be labeled "Boot" or "Select," but it can vary, especially if your board has a case.
+   - Enter the board's bootloader mode by holding the identified boot button while connecting the board to your PC via a Micro USB or USB-C cable.
+
+3. **Flash the Firmware**
+   - Go to [ESP Huhn Flashing Tool](https://esp.huhn.me/) and click on "Connect".
+   - Select the COM port that your board is connected to. It should be labeled with your board's chipset, like "ESP32-S2".
+   - **Important Offsets:**
+     - For **ESP32-S2** and similar boards, use the following offsets:
+       - `bootloader.bin` at `0x1000`
+       - `partitions.bin` at `0x8000`
+       - `firmware.bin` at `0x10000`
+     - For **ESP32-S3** boards, the bootloader offset changes to:
+       - `bootloader.bin` at `0x0`
+       - Continue using `0x8000` for `partitions.bin` and `0x10000` for `firmware.bin`.
+   - Click "Flash" and wait until the process completes.
+
+4. **Verify the Flash**
+   - After flashing, disconnect and reconnect your board to ensure the firmware update was successful.
+
+## Flipper Zero Method
 
 1. **Download Required Files**
-   - Obtain the latest Ghost ESP `.fap` file from [this link](https://cdn.spookytools.com/assets/ghost_esp.fap).
-   - Download the latest firmware files from GitHub for the GhostESP project.
+   - Obtain the latest GhostESP `.fap` file from [this link](https://cdn.spookytools.com/assets/ghost_esp.fap).
+   - Download the latest firmware files from the [GhostESP Releases](https://github.com/Spooks4576/Ghost_ESP/releases) page for the GhostESP project.
 
-2. **Transfer Files**
-   - Place the `.fap` file and firmware files onto your Flipper Zero in the following path:
-     ```
-     SDCard/apps/gpio/esp
-     ```
-   - **Important**: Ensure the `.fap` file is placed in this folder for correct functionality.
+2. **Prepare the Firmware Files**
+   - Extract the downloaded firmware files using [7-Zip](https://www.7-zip.org/download.html) or a similar tool.
 
-3. **Connection**
-   - Enter **bootloader mode** on your ESP32 as described above.
+3. **Transfer Files to Flipper Zero**
+   - Ensure you have [qFlipper](https://flipperzero.one/update) installed on your PC.
+   - Connect the Flipper Zero to your PC and use qFlipper to transfer the firmware files.
+   - Place the `.fap` file and firmware files into the following directory on the Flipper Zero:
+     ```
+     SDCard/apps_data/esp_flasher
+     ```
+     **Important**: Do not place the files in the `assets` or other folders to ensure correct functionality.
+
+4. **Connect the Board to Flipper Zero**
+   - Enter **bootloader mode** on your ESP32 as described in the [Web Flasher Method](#web-flasher-method).
    - Connect your ESP32 to the Flipper Zero using the GPIO header.
 
-4. **Flashing Process**
+5. **Flashing Process**
    - Open the ESP flasher app on your Flipper Zero.
-   - Select **Manual Flash** to flash each firmware component.
-   - Reset your ESP32 after completion to finalize installation.
+   - Select **Manual Flash** to flash each firmware component:
+     - Choose the appropriate `bootloader.bin`, `partitions.bin`, and `firmware.bin` files.
+   - Initiate the flash process and wait until it completes.
+   - Reset your ESP32 after completion to finalize the installation.
 
-> **Note**: The Flipper Zero app requires the latest version to fully support GhostESP. Check the Flipper Zero GitHub or community forum for any compatibility updates.
+> **Note**: The Flipper Zero app requires the latest version to fully support GhostESP. Check the [Flipper Zero GitHub](https://github.com/flipperdevices/flipperzero-firmware) or community forum for any compatibility updates.
 
 ## Post-Installation
 
@@ -79,6 +128,7 @@ After flashing, you have several control options to configure and interact with 
 3. **Serial Command Line**
    - Connect via a serial interface for direct command-line control.
    - Provides full access to GhostESP’s command suite and is ideal for advanced users or troubleshooting.
+   - Refer to the [Command Line Interface Documentation](https://github.com/Spooks4576/Ghost_ESP/blob/main/main/core/commandline.c) for available commands and usage examples.
 
 4. **Flipper Zero App**
    - Control GhostESP directly from the Flipper Zero.
@@ -93,4 +143,19 @@ Refer to the [Troubleshooting](Troubleshooting.md) page for solutions to common 
 - **Power supply problems**: Use a stable USB power source to avoid disconnection during flashing.
 - **Cache-related issues with the web flasher**: Clear your browser cache or try a different browser if problems persist.
 
-> **Troubleshooting Tip**: For the Flipper Zero method, ensure the GPIO connections are secure, and the `.fap` file is correctly placed in `SDCard/apps/gpio/esp`.
+> **Troubleshooting Tip**: For the Flipper Zero method, ensure the GPIO connections are secure, and the `.fap` file is correctly placed in `SDCard/apps_data/esp_flasher`.
+
+## Additional Recommendations
+
+To ensure a smooth installation experience, consider the following:
+- **File Extraction**: Always verify that firmware files are correctly extracted before flashing.
+- **Memory Offsets**: Pay attention to the specific memory offsets required for your ESP32 variant to avoid firmware corruption.
+- **Firmware Versions**: Use the latest firmware versions for both GhostESP and Flipper Zero to ensure compatibility and access to the latest features.
+- **Backup**: If possible, backup your existing firmware before flashing new firmware to recover in case of any issues.
+
+## Additional Resources
+
+- [GhostESP GitHub Repository](https://github.com/Spooks4576/Ghost_ESP)
+- [Flipper Zero Official Documentation](https://docs.flipperzero.one/)
+- [ESP32 Bootloader Documentation](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-guides/bootloader.html)
+- [Command Line Interface Documentation](https://github.com/Spooks4576/Ghost_ESP/blob/main/main/core/commandline.c)
