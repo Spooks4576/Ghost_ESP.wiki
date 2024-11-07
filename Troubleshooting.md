@@ -152,4 +152,4 @@ If you're using the Evil Portal feature, note the following:
 - Use support form template
 - Check apps_data/ghostesp for logs
 - Review serial terminal output
-- Command help: `setsetting help`
+- Command help: `help`
