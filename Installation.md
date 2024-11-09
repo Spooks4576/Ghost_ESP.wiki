@@ -73,7 +73,7 @@ This method is suitable for boards equipped with either a Micro USB or USB-C por
        - `bootloader.bin` at `0x1000`
        - `partitions.bin` at `0x8000`
        - `firmware.bin` at `0x10000`
-     - For **ESP32-S3** boards, the bootloader offset changes to:
+     - For **ESP32-S3, C3 or C6** boards, the bootloader offset changes to:
        - `bootloader.bin` at `0x0`
        - Continue using `0x8000` for `partitions.bin` and `0x10000` for `firmware.bin`.
    - Click "Flash" and wait until the process completes.
