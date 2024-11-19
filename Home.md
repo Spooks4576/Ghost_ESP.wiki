@@ -20,7 +20,6 @@ Welcome to the official wiki for GhostESP Firmware, a powerful firmware solution
 ## Important Notice
 
 GhostESP firmware is actively developed with regular updates. Current version VA1.3.7 includes:
-- New Qt6 control application
 - Enhanced display support with Flappy Ghost game
 - Evil Portal functionality (online and offline)
 - SD card support for compatible devices
