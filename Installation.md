@@ -93,7 +93,7 @@ This method is suitable for boards equipped with either a Micro USB or USB-C por
 3. **Transfer Files to Flipper Zero**
    - Ensure you have [qFlipper](https://flipperzero.one/update) installed on your PC.
    - Connect the Flipper Zero to your PC and use qFlipper to transfer the firmware files.
-   - Place the `.fap` file and firmware files into the following directory on the Flipper Zero:
+   - Place the firmware files into the following directory on the Flipper Zero:
      ```
      SDCard/apps_data/esp_flasher
      ```
@@ -106,11 +106,10 @@ This method is suitable for boards equipped with either a Micro USB or USB-C por
 5. **Flashing Process**
    - Open the ESP flasher app on your Flipper Zero.
    - Select **Manual Flash** to flash each firmware component:
-     - Choose the appropriate `bootloader.bin`, `partitions.bin`, and `firmware.bin` files.
+     - Choose the appropriate `bootloader.bin`, `partitions.bin`, and `GhostESP.bin` files.
    - Initiate the flash process and wait until it completes.
    - Reset your ESP32 after completion to finalize the installation.
 
-> **Note**: The Flipper Zero app requires the latest version to fully support GhostESP. Check the [Flipper Zero GitHub](https://github.com/flipperdevices/flipperzero-firmware) or community forum for any compatibility updates.
 
 ## Post-Installation
 
