@@ -24,7 +24,7 @@ An Evil Portal creates a fake WiFi hotspot that looks like a real login page (li
 
 4. **Start Your Portal**
    ```
-   startportal /portal/index.html "Free WiFi" login.com
+   startportal /portal/index.html "Free WiFi" domainexample
    ```
    This creates a WiFi network called "Free WiFi"
 
@@ -42,7 +42,7 @@ An Evil Portal creates a fake WiFi hotspot that looks like a real login page (li
 3. Create a folder called `portal` on the SD card
 4. Save the login page template as `index.html` in that folder
 5. Put the SD card in your board
-6. Run: `startportal /portal/index.html "Free WiFi" login.com`
+6. Run: `startportal /portal/index.html "Free WiFi" domainexample`
 
 ## Common Problems & Fixes
 
@@ -56,7 +56,7 @@ An Evil Portal creates a fake WiFi hotspot that looks like a real login page (li
 1. Make sure you're not connected to any other networks
 2. Try opening your browser and going to any website
 3. If you see MSN, you're connected to real internet instead of the portal
-4. Try typing "http://domain.local/login" in your browser
+4. Try typing "http://domainexample.local/login" in your browser
 
 ### "The page looks wrong on my phone"
 - This is normal - mobile browsers can be tricky
