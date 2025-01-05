@@ -56,7 +56,7 @@ An Evil Portal creates a fake WiFi hotspot that looks like a real login page (li
 1. Make sure you're not connected to any other networks
 2. Try opening your browser and going to any website
 3. If you see MSN, you're connected to real internet instead of the portal
-4. Try typing "http://login.com" in your browser
+4. Try typing "http://domain.local/login" in your browser
 
 ### "The page looks wrong on my phone"
 - This is normal - mobile browsers can be tricky
