@@ -10,6 +10,7 @@ Welcome to the official wiki for GhostESP Firmware, a powerful firmware solution
 - [Commands](https://github.com/Spooks4576/Ghost_ESP/wiki/Commands)
 - [Troubleshooting](https://github.com/Spooks4576/Ghost_ESP/wiki/Troubleshooting)
 - [Board-Specific Guide](https://github.com/Spooks4576/Ghost_ESP/wiki/Board%E2%80%90Specific%E2%80%90Guide)
+- [Rave Mode](https://github.com/Spooks4576/Ghost_ESP/wiki/Rave-Mode)
 
 ## Quick Start
 
@@ -25,6 +26,7 @@ GhostESP firmware is actively developed with regular updates. Current version VA
 - SD card support for compatible devices
 - CYD RGB LED control support
 - Web UI with auto-updating settings
+- Rave Mode for syncing ESP32 displays/LEDs with audio
 
 For the latest updates and support:
 - Join our Discord: https://discord.gg/eyE46kKPPR
